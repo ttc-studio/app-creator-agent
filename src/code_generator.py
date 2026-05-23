@@ -166,7 +166,7 @@ XML만 출력. 코드블록 없이."""
    - package:{folder_snake}/ import 금지
 
 Dart 코드만 출력. 코드블록(```) 없이.""",
-        timeout=420,
+        timeout=600,
     )
 
     # 4. README.md
