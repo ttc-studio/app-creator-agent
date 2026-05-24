@@ -1,7 +1,7 @@
 import subprocess
 import logging
 from config import CLAUDE_MODEL, ADMOB_APP_ID, ADMOB_BANNER_AD_UNIT
-from src.validator import strip_code_fences
+from src.validator import strip_code_fences, strip_dart_preamble
 
 logger = logging.getLogger(__name__)
 
@@ -168,6 +168,7 @@ XML만 출력. 코드블록 없이."""
 Dart 코드만 출력. 코드블록(```) 없이.""",
         timeout=1200,
     )
+    generated_files['lib/main.dart'] = strip_dart_preamble(generated_files['lib/main.dart'])
 
     # 4. README.md
     logger.info("README.md 생성 중...")

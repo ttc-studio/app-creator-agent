@@ -1,5 +1,5 @@
 import pytest
-from src.validator import validate_dart_code, strip_code_fences
+from src.validator import validate_dart_code, strip_code_fences, strip_dart_preamble
 
 
 class TestValidateDartCode:
@@ -64,3 +64,23 @@ class TestStripCodeFences:
     def test_strips_whitespace(self):
         code = "  \n```\ncode\n```\n  "
         assert strip_code_fences(code) == "code"
+
+
+class TestStripDartPreamble:
+    def test_strips_claude_preamble(self):
+        code = "Here is the complete main.dart:\n\nimport 'package:flutter/material.dart';\nvoid main() {}"
+        result = strip_dart_preamble(code)
+        assert result.startswith("import 'package:flutter/material.dart';")
+
+    def test_no_preamble_unchanged(self):
+        code = "import 'package:flutter/material.dart';\nvoid main() {}"
+        assert strip_dart_preamble(code) == code
+
+    def test_strips_multiline_preamble(self):
+        code = "Let me write the code.\nHere it is:\n\nvoid main() {\n  runApp(const MyApp());\n}"
+        result = strip_dart_preamble(code)
+        assert result.startswith("void main()")
+
+    def test_preserves_comment_start(self):
+        code = "// Flutter app\nimport 'package:flutter/material.dart';"
+        assert strip_dart_preamble(code) == code

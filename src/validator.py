@@ -12,6 +12,19 @@ _PLACEHOLDER_PATTERNS = [
 MIN_LINES = 200
 
 
+_DART_START_PATTERNS = ('import ', 'void ', 'class ', 'enum ', 'typedef ', '//', '/*', '///')
+
+
+def strip_dart_preamble(content: str) -> str:
+    """Remove non-Dart preamble text before the first Dart line."""
+    lines = content.splitlines()
+    for i, line in enumerate(lines):
+        stripped = line.strip()
+        if any(stripped.startswith(p) for p in _DART_START_PATTERNS):
+            return '\n'.join(lines[i:]).strip()
+    return content
+
+
 def strip_code_fences(content: str) -> str:
     content = content.strip()
     if content.startswith('```'):
