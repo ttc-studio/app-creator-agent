@@ -2,8 +2,11 @@ import logging
 import subprocess
 from pathlib import Path
 from config import APPS_DIR
+from src.flutter_scaffold import generate_scaffold
 
 logger = logging.getLogger(__name__)
+
+_FLUTTER_BIN = r"C:\flutter\flutter\bin\flutter.bat"
 
 
 def write_app_files(date_str: str, folder_name: str, files: dict[str, str]) -> str:
@@ -20,34 +23,43 @@ def write_app_files(date_str: str, folder_name: str, files: dict[str, str]) -> s
             suffix += 1
 
     app_path.mkdir(parents=True, exist_ok=True)
-
-    # Scaffold complete Flutter project so Gradle/Android structure exists
     package_name = folder_name.replace('-', '_')
-    try:
-        result = subprocess.run(
-            [
-                'flutter', 'create',
-                '--project-name', package_name,
-                '--org', 'com.appcreator',
-                '--platforms', 'android',
-                '.',
-            ],
-            cwd=str(app_path),
-            capture_output=True,
-            text=True,
-            timeout=120,
-            encoding='utf-8',
-        )
-        if result.returncode != 0:
-            logger.warning(f"flutter create 실패 (계속 진행): {result.stderr[:300]}")
-        else:
-            logger.info("flutter create 완료")
-    except FileNotFoundError:
-        logger.warning("flutter 명령어를 찾을 수 없음 — 생성된 파일만 저장합니다")
-    except subprocess.TimeoutExpired:
-        logger.warning("flutter create 타임아웃 — 생성된 파일만 저장합니다")
 
-    # Overlay AI-generated files (overwrite flutter create defaults)
+    # Try flutter create first (cleanest result)
+    flutter_ok = False
+    if Path(_FLUTTER_BIN).exists():
+        try:
+            result = subprocess.run(
+                [_FLUTTER_BIN, 'create', '--project-name', package_name,
+                 '--org', 'com.appcreator', '--platforms', 'android', '.'],
+                cwd=str(app_path),
+                capture_output=True, text=True, timeout=120, encoding='utf-8',
+            )
+            if result.returncode == 0:
+                flutter_ok = True
+                logger.info("flutter create 완료")
+            else:
+                logger.warning(f"flutter create 실패: {result.stderr[:200]}")
+        except Exception as e:
+            logger.warning(f"flutter create 실행 오류: {e}")
+
+    # Fallback: generate scaffold from templates
+    if not flutter_ok:
+        logger.info("템플릿 스캐폴드로 Flutter 프로젝트 구조 생성 중...")
+        # Extract Korean app name from the README if available, default to package_name
+        readme = files.get('README.md', '')
+        app_name_ko = package_name
+        for line in readme.splitlines():
+            if line.startswith('# '):
+                # e.g. "# Instant Memo (순간 메모)" → extract Korean part
+                import re
+                m = re.search(r'\(([^)]+)\)', line)
+                if m:
+                    app_name_ko = m.group(1)
+                break
+        generate_scaffold(app_path, package_name, app_name_ko)
+
+    # Overlay the AI-generated files (overwrite scaffold defaults)
     for relative_path, content in files.items():
         target = app_path / relative_path
         target.parent.mkdir(parents=True, exist_ok=True)
