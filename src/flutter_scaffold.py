@@ -183,6 +183,28 @@ distributionUrl=https\\://services.gradle.org/distributions/gradle-8.0-all.zip
         for f in ("gradlew", "gradlew.bat"):
             _copy_binary(donor / f, app_path / "android" / f)
 
+    # ── mipmap launcher icons + adaptive icon drawables ──────────────────
+    if donor:
+        donor_res = donor / "app" / "src" / "main" / "res"
+        app_res = app_path / "android" / "app" / "src" / "main" / "res"
+        for mipmap_dir in ("mipmap-anydpi-v26", "mipmap-hdpi", "mipmap-mdpi",
+                           "mipmap-xhdpi", "mipmap-xxhdpi", "mipmap-xxxhdpi"):
+            src_dir = donor_res / mipmap_dir
+            if src_dir.exists():
+                dst_dir = app_res / mipmap_dir
+                dst_dir.mkdir(parents=True, exist_ok=True)
+                for f in src_dir.iterdir():
+                    if "ic_launcher" in f.name:
+                        shutil.copy2(f, dst_dir / f.name)
+        # adaptive icon XML drawables
+        drawable_dst = app_res / "drawable"
+        drawable_dst.mkdir(parents=True, exist_ok=True)
+        for src_drawable_dir in (donor_res / "drawable", donor_res / "drawable-v24"):
+            if src_drawable_dir.exists():
+                for f in src_drawable_dir.iterdir():
+                    if "ic_launcher" in f.name:
+                        shutil.copy2(f, drawable_dst / f.name)
+
     # ── MainActivity.kt ───────────────────────────────────────────────────
     kt_dir = app_path / "android" / "app" / "src" / "main" / "kotlin" / Path(pkg_path)
     kt_dir.mkdir(parents=True, exist_ok=True)

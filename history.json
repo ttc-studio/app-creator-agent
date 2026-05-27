@@ -1,0 +1,100 @@
+{
+  "generated_apps": [
+    {
+      "date": "2026-05-16",
+      "folder": "apps\\2026-05-16-subscription-tracker",
+      "topic_en": "Subscription Tracker",
+      "topic_ko": "구독 관리자",
+      "category": "Finance",
+      "description": "매월 지출되는 다양한 구독 서비스들을 한눈에 관리하고, 갱신일 알림을 받아 불필요한 자동 결제를 방지하는 실생활 필수 앱입니다."
+    },
+    {
+      "date": "2026-05-16",
+      "folder": "apps\\2026-05-16-pantry-pal-inventory-tracker",
+      "topic_en": "Pantry Pal: Inventory & Expiry Tracker",
+      "topic_ko": "팬트리 팔: 식료품 재고 및 유통기한 관리",
+      "category": "Food",
+      "description": "집안의 식료품 재고를 손쉽게 관리하고, 유통기한이 임박한 제품을 미리 알려주어 음식물 쓰레기를 줄이고 식비 절약에 도움을 줍니다. 현재 보유한 재료를 기반으로 레시피를 추천하여 요리 아이디어를 얻을 수도 있습니다."
+    },
+    {
+      "date": "2026-05-16",
+      "folder": "apps\\2026-05-16-medmind-medication-refill-reminder",
+      "topic_en": "MedMind: Medication & Refill Reminder",
+      "topic_ko": "메드마인드: 약 복용 및 리필 알림",
+      "category": "Health",
+      "description": "복용해야 할 약을 잊지 않도록 정확한 시간에 알림을 제공하고, 약 재고가 떨어지기 전에 리필 시기를 알려주는 스마트한 약 관리 앱입니다. 건강한 약 복용 습관을 형성하여 꾸준히 건강을 관리할 수 있도록 돕습니다."
+    },
+    {
+      "date": "2026-05-17",
+      "folder": "D:\\app-creator-agent\\apps\\2026-05-17-pack-pal",
+      "topic_en": "PackPal: Smart Travel Packing List",
+      "topic_ko": "팩팔: 스마트 여행 짐 꾸리기 체크리스트",
+      "category": "Travel",
+      "description": "여행 유형과 기간에 맞춰 필요한 짐 목록을 자동으로 생성하고 관리할 수 있도록 돕는 앱입니다. 잊지 않고 모든 물품을 챙겨 편안한 여행을 준비하세요."
+    },
+    {
+      "date": "2026-05-17",
+      "folder": "D:\\app-creator-agent\\apps\\2026-05-17-habit-flow",
+      "topic_en": "HabitFlow",
+      "topic_ko": "습관 흐름",
+      "category": "Productivity",
+      "description": "습관 형성을 돕는 앱입니다. 매일 반복하고 싶은 습관을 설정하고, 목표를 달성할 때마다 기록하여 꾸준함을 시각적으로 확인하고 동기 부여를 얻을 수 있습니다."
+    },
+    {
+      "date": "2026-05-18",
+      "folder": "D:\\app-creator-agent\\apps\\2026-05-18-interval-master-timer",
+      "topic_en": "Interval Master: Custom Workout Timer",
+      "topic_ko": "인터벌 마스터: 맞춤형 운동 타이머",
+      "category": "Fitness",
+      "description": "사용자가 자신만의 운동 루틴을 만들고 저장하여, HIIT, 타바타, 서킷 트레이닝 등 다양한 운동 방식에 맞춰 사용할 수 있는 맞춤형 인터벌 타이머 앱입니다. 준비 시간, 운동 시간, 휴식 시간, 세트 및 라운드 수를 상세히 설정하고 음성/진동 안내를 받을 수 있어 효율적인 운동을 돕습니다."
+    },
+    {
+      "date": "2026-05-19",
+      "folder": "D:\\app-creator-agent\\apps\\2026-05-19-money-flow-expense-tracker",
+      "topic_en": "MoneyFlow: Expense & Budget Tracker",
+      "topic_ko": "머니플로우: 지출 & 예산 관리",
+      "category": "Finance",
+      "description": "매일의 지출을 기록하고 관리하며, 예산을 설정하여 재정 목표를 달성하도록 돕는 앱입니다. 카테고리별 지출 분석 및 시각화를 통해 현명한 소비 습관을 길러줍니다."
+    },
+    {
+      "date": "2026-05-21",
+      "folder": "D:\\app-creator-agent\\apps\\2026-05-21-wordwise-daily-vocabulary",
+      "topic_en": "WordWise: Daily Vocabulary",
+      "topic_ko": "워드와이즈: 오늘의 단어",
+      "category": "Education",
+      "description": "매일 새로운 영어 단어를 배우고, 학습 진행 상황을 추적하며, 반복 학습으로 어휘력을 향상시켜주는 앱입니다. 사용자 맞춤형 학습 계획과 퀴즈 기능을 제공하여 효과적인 단어 학습을 돕습니다."
+    },
+    {
+      "date": "2026-05-22",
+      "folder": "D:\\app-creator-agent\\apps\\2026-05-22-reel-rack-app",
+      "topic_en": "ReelRack: Movie & TV Show Tracker",
+      "topic_ko": "릴랙: 영화 & TV 쇼 트래커",
+      "category": "Entertainment",
+      "description": "보고 싶은 영화와 TV 프로그램을 쉽게 관리하고, 시청 진행 상황을 추적하며, 나만의 콘텐츠 라이브러리를 구축하는 앱입니다. 다음 시청 목록을 잊지 않도록 돕고, 감상을 기록할 수 있습니다."
+    },
+    {
+      "date": "2026-05-24",
+      "folder": "D:\\app-creator-agent\\apps\\2026-05-24-instant-memo",
+      "topic_en": "Instant Memo",
+      "topic_ko": "순간 메모",
+      "category": "Productivity",
+      "description": "짧은 아이디어나 임시 정보를 빠르게 기록하고 관리하는 앱입니다. 복잡한 정리 없이 순간적인 필요에 따라 메모하고, 쉽게 지우거나 완료 처리할 수 있습니다. 휘발성 정보를 효율적으로 관리하여 일상 속 생산성을 높여줍니다."
+    },
+    {
+      "date": "2026-05-25",
+      "folder": "D:\\app-creator-agent\\apps\\2026-05-25-aqua-flow-water-tracker",
+      "topic_en": "AquaFlow: Daily Water Tracker",
+      "topic_ko": "아쿠아플로우: 물 섭취량 추적기",
+      "category": "Health",
+      "description": "매일 물 섭취량을 쉽게 기록하고 목표를 달성하도록 돕는 앱입니다. 개인화된 목표 설정과 섭취량 알림을 통해 건강한 수분 섭취 습관을 형성하세요."
+    },
+    {
+      "date": "2026-05-27",
+      "folder": "D:\\app-creator-agent\\apps\\2026-05-27-mealwise-daily-meal-planner",
+      "topic_en": "MealWise: Daily Meal Planner",
+      "topic_ko": "밀와이즈: 일일 식단 플래너",
+      "category": "Food",
+      "description": "매일의 식사를 쉽고 체계적으로 계획할 수 있도록 돕는 앱입니다. 주간 식단표를 작성하고, 레시피를 관리하며, 필요한 재료를 기반으로 쇼핑 목록을 자동으로 생성하여 효율적인 식사 준비를 가능하게 합니다."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+name: medmind_medication_refill_reminder
+description: 복용해야 할 약을 잊지 않도록 정확한 시간에 알림을 제공하고, 약 재고가 떨어지기 전에 리필 시기를 알려주는 스마트한 약 관리 앱입니다. 건강한 약 복용 습관을 형성하여 꾸준히 건강을 관리할 수 있도록 돕습니다.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.2
+  google_mobile_ads: ^5.1.0
+  shared_preferences: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true

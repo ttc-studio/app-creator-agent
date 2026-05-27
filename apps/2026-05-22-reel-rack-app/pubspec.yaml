@@ -1,0 +1,40 @@
+name: reel_rack_app
+description: 보고 싶은 영화와 TV 프로그램을 쉽게 관리하고, 시청 진행 상황을 추적하며, 나만의 콘텐츠 라이브러리를 구축하는 앱입니다. 다음 시청 목록을 잊지 않도록 돕고, 감상을 기록할 수 있습니다.
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# The following defines the version and build number for your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+# Both the version and the builder number may be overridden in flutter
+# build by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number used as versionCode.
+# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
+# A version and build number should reference the one that the package uses,
+# but this isn't mandatory.
+# To update the package version publish to pub.dev, run `flutter pub upgrade --major-versions`.
+# Follow the package-open-url template: https://github.com/flutter/packages/blob/main/packages/package_template/pubspec.yaml
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_mobile_ads: ^5.1.0
+  shared_preferences: ^2.3.0
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
+  cupertino_icons: ^1.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # The "flutter_lints" package below contains a set of recommended lints to
+  # encourage good coding practices. The lint set provided by the package is
+  # a good starting point for any Flutter project.
+  # For more information, see https://pub.dev/packages/flutter

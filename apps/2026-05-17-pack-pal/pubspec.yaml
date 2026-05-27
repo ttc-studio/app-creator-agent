@@ -1,0 +1,24 @@
+name: pack_pal
+description: 여행 유형과 기간에 맞춰 필요한 짐 목록을 자동으로 생성하고 관리할 수 있도록 돕는 앱입니다. 잊지 않고 모든 물품을 챙겨 편안한 여행을 준비하세요.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.2
+  google_mobile_ads: ^5.1.0
+  shared_preferences: ^2.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true

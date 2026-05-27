@@ -1,0 +1,91 @@
+2026-05-24 00:25:17,559 [INFO] 에이전트 시작
+2026-05-24 00:25:17,560 [INFO] 이력 로드 중...
+2026-05-24 00:25:17,561 [INFO] 기존 앱 수: 9개
+2026-05-24 00:25:17,562 [INFO] 주제 선정 중 (Gemini)...
+2026-05-24 00:25:38,863 [INFO] 선정된 주제: Mindful Moments: Daily Journal & Mood Tracker (마음챙김 순간들: 일일 일기 & 기분 추적기) [Health]
+2026-05-24 00:25:38,863 [INFO] Flutter 코드 생성 중 (Claude)...
+2026-05-24 00:33:12,142 [ERROR] 에이전트 실행 실패
+Traceback (most recent call last):
+  File "D:\app-creator-agent\agent.py", line 90, in main
+    files = generate_app_code(topic_info)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\app-creator-agent\src\code_generator.py", line 114, in generate_app_code
+    generated_files['lib/main.dart'] = _call_claude(
+                                       ^^^^^^^^^^^^^
+  File "D:\app-creator-agent\src\code_generator.py", line 36, in _call_claude
+    result = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1207, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1599, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['claude', '--print', '--model', 'claude-sonnet-4-6']' timed out after 420 seconds
+2026-05-24 00:33:53,465 [INFO] 에이전트 시작
+2026-05-24 00:33:53,467 [INFO] 이력 로드 중...
+2026-05-24 00:33:53,470 [INFO] 기존 앱 수: 9개
+2026-05-24 00:33:53,471 [INFO] 주제 선정 중 (Gemini)...
+2026-05-24 00:34:16,205 [INFO] 선정된 주제: MaintainMe: Life Task Reminders (메인테인미: 생활 관리 알림) [Utility]
+2026-05-24 00:34:16,205 [INFO] Flutter 코드 생성 중 (Claude)...
+2026-05-24 00:44:43,756 [ERROR] 에이전트 실행 실패
+Traceback (most recent call last):
+  File "D:\app-creator-agent\agent.py", line 90, in main
+    files = generate_app_code(topic_info)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\app-creator-agent\src\code_generator.py", line 114, in generate_app_code
+    generated_files['lib/main.dart'] = _call_claude(
+                                       ^^^^^^^^^^^^^
+  File "D:\app-creator-agent\src\code_generator.py", line 36, in _call_claude
+    result = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1207, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1599, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['claude', '--print', '--model', 'claude-sonnet-4-6']' timed out after 600 seconds
+2026-05-24 10:01:37,621 [INFO] 에이전트 시작
+2026-05-24 10:01:37,623 [INFO] 이력 로드 중...
+2026-05-24 10:01:37,684 [INFO] 기존 앱 수: 9개
+2026-05-24 10:01:37,696 [INFO] 주제 선정 중 (Gemini)...
+2026-05-24 10:02:15,510 [INFO] 선정된 주제: MoodLog (기분 일지) [Health]
+2026-05-24 10:02:15,511 [INFO] Flutter 코드 생성 중 (Claude)...
+2026-05-24 10:02:15,523 [ERROR] 에이전트 실행 실패
+Traceback (most recent call last):
+  File "D:\app-creator-agent\agent.py", line 90, in main
+    files = generate_app_code(topic_info)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\app-creator-agent\src\code_generator.py", line 82, in generate_app_code
+    generated_files['pubspec.yaml'] = _call_claude(
+                                      ^^^^^^^^^^^^^
+  File "D:\app-creator-agent\src\code_generator.py", line 36, in _call_claude
+    result = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1024, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Users\user\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1509, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] 지정된 파일을 찾을 수 없습니다
+2026-05-24 11:52:59,965 [INFO] 에이전트 시작
+2026-05-24 11:52:59,966 [INFO] 이력 로드 중...
+2026-05-24 11:52:59,968 [INFO] 기존 앱 수: 9개
+2026-05-24 11:52:59,968 [INFO] 주제 선정 중 (Gemini)...
+2026-05-24 11:53:13,197 [INFO] 선정된 주제: Instant Memo (순간 메모) [Productivity]
+2026-05-24 11:53:13,197 [INFO] Flutter 코드 생성 중 (Claude)...
+2026-05-24 12:00:52,689 [INFO] 생성된 파일 수: 4개
+2026-05-24 12:00:52,690 [INFO] 코드 검증 중...
+2026-05-24 12:00:52,695 [INFO] 파일 저장 중...
+2026-05-24 12:00:52,701 [INFO] 저장 경로: D:\app-creator-agent\apps\2026-05-24-instant-memo
+2026-05-24 12:00:52,702 [INFO] 이력 업데이트 중...
+2026-05-24 12:00:52,703 [INFO] 보고서 생성 중...
+2026-05-24 12:00:52,704 [INFO] 완료!

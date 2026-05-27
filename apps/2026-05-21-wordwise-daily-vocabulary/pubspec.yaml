@@ -1,0 +1,23 @@
+name: wordwise_daily_vocabulary
+description: 매일 새로운 영어 단어를 배우고, 학습 진행 상황을 추적하며, 반복 학습으로 어휘력을 향상시켜주는 앱입니다. 사용자 맞춤형 학습 계획과 퀴즈 기능을 제공하여 효과적인 단어 학습을 돕습니다.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_mobile_ads: ^5.1.0
+  shared_preferences: ^2.3.0
+
+  cupertino_icons: ^1.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true

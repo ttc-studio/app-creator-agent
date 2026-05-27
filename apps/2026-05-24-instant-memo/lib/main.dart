@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
@@ -17,7 +17,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '순간 메모',
+      onGenerateTitle: (ctx) => AppLocalizations.of(ctx)!.appTitle,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: ThemeData(
         useMaterial3: true,
         colorSchemeSeed: Colors.deepPurple,
@@ -132,7 +134,7 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
 
   void _loadAd() {
     final ad = BannerAd(
-      adUnitId: 'ca-app-pub-3940256099942544/6300978111',
+      adUnitId: 'ca-app-pub-4710152968528474/2033909610',
       size: AdSize.banner,
       request: const AdRequest(),
       listener: BannerAdListener(
@@ -218,10 +220,11 @@ class _MemoListScreenState extends State<MemoListScreen> {
     setState(() => _memos.removeWhere((m) => m.id == memo.id));
     await _persist();
     if (mounted) {
+      final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('메모가 삭제되었습니다.'),
-          duration: Duration(seconds: 2),
+        SnackBar(
+          content: Text(l10n.memoDeleted),
+          duration: const Duration(seconds: 2),
         ),
       );
     }
@@ -250,49 +253,53 @@ class _MemoListScreenState extends State<MemoListScreen> {
       '${dt.year}.${dt.month.toString().padLeft(2, '0')}.${dt.day.toString().padLeft(2, '0')} '
       '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}';
 
-  Future<bool?> _confirmDelete(BuildContext ctx) => showDialog<bool>(
-        context: ctx,
-        builder: (dlg) => AlertDialog(
-          title: const Text('메모 삭제'),
-          content: const Text('이 메모를 삭제하시겠습니까?'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dlg, false),
-              child: const Text('취소'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(dlg, true),
-              child: Text('삭제',
-                  style: TextStyle(
-                      color: Theme.of(ctx).colorScheme.error)),
-            ),
-          ],
-        ),
-      );
+  Future<bool?> _confirmDelete(BuildContext ctx) {
+    final l10n = AppLocalizations.of(ctx)!;
+    return showDialog<bool>(
+      context: ctx,
+      builder: (dlg) => AlertDialog(
+        title: Text(l10n.deleteMemo),
+        content: Text(l10n.deleteConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dlg, false),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dlg, true),
+            child: Text(l10n.delete,
+                style: TextStyle(
+                    color: Theme.of(ctx).colorScheme.error)),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     final visible = _visible;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('내 메모'),
+        title: Text(l10n.myMemos),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(56),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
             child: SegmentedButton<bool>(
-              segments: const [
+              segments: [
                 ButtonSegment(
                   value: false,
-                  label: Text('활성'),
-                  icon: Icon(Icons.edit_note),
+                  label: Text(l10n.active),
+                  icon: const Icon(Icons.edit_note),
                 ),
                 ButtonSegment(
                   value: true,
-                  label: Text('완료'),
-                  icon: Icon(Icons.check_circle_outline),
+                  label: Text(l10n.completed),
+                  icon: const Icon(Icons.check_circle_outline),
                 ),
               ],
               selected: {_showCompleted},
@@ -326,8 +333,8 @@ class _MemoListScreenState extends State<MemoListScreen> {
                         const SizedBox(height: 16),
                         Text(
                           _showCompleted
-                              ? '완료된 메모가 없습니다.'
-                              : '아직 메모가 없습니다.\n+ 버튼을 눌러 첫 메모를 작성해보세요.',
+                              ? l10n.emptyCompleted
+                              : l10n.emptyActive,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 15,
@@ -461,10 +468,11 @@ class _MemoFormScreenState extends State<MemoFormScreen> {
   }
 
   Future<void> _save() async {
+    final l10n = AppLocalizations.of(context)!;
     final text = _ctrl.text.trim();
     if (text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('메모 내용을 입력해 주세요.')),
+        SnackBar(content: Text(l10n.emptyContent)),
       );
       return;
     }
@@ -481,20 +489,21 @@ class _MemoFormScreenState extends State<MemoFormScreen> {
 
   Future<void> _delete() async {
     if (_memo == null) return;
+    final l10n = AppLocalizations.of(context)!;
     final ok = await showDialog<bool>(
       context: context,
       builder: (dlg) => AlertDialog(
-        title: const Text('메모 삭제'),
-        content: const Text('이 메모를 영구적으로 삭제하시겠습니까?'),
+        title: Text(l10n.deleteMemo),
+        content: Text(l10n.deleteConfirmPermanent),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dlg, false),
-            child: const Text('취소'),
+            child: Text(l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dlg, true),
-            child: const Text('삭제',
-                style: TextStyle(color: Colors.red)),
+            child: Text(l10n.delete,
+                style: TextStyle(color: Theme.of(context).colorScheme.error)),
           ),
         ],
       ),
@@ -509,15 +518,16 @@ class _MemoFormScreenState extends State<MemoFormScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     final isEditing = _memo != null;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isEditing ? '메모 편집' : '메모 추가'),
+        title: Text(isEditing ? l10n.editMemo : l10n.addMemo),
         actions: [
           if (isEditing)
             IconButton(
-              tooltip: '삭제',
+              tooltip: l10n.delete,
               icon: Icon(Icons.delete_outline,
                   color: theme.colorScheme.error),
               onPressed: _delete,
@@ -537,7 +547,7 @@ class _MemoFormScreenState extends State<MemoFormScreen> {
               autofocus: true,
               style: const TextStyle(fontSize: 16, height: 1.6),
               decoration: InputDecoration(
-                hintText: '지금 떠오르는 생각을 적어보세요...',
+                hintText: l10n.hintText,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -550,7 +560,7 @@ class _MemoFormScreenState extends State<MemoFormScreen> {
             FilledButton.icon(
               onPressed: _save,
               icon: const Icon(Icons.save_outlined),
-              label: const Text('저장'),
+              label: Text(l10n.save),
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 textStyle: const TextStyle(fontSize: 16),
@@ -562,7 +572,7 @@ class _MemoFormScreenState extends State<MemoFormScreen> {
                 onPressed: _delete,
                 icon: Icon(Icons.delete_forever_outlined,
                     color: theme.colorScheme.error),
-                label: Text('이 메모 삭제',
+                label: Text(l10n.deleteThisMemo,
                     style:
                         TextStyle(color: theme.colorScheme.error)),
                 style: OutlinedButton.styleFrom(

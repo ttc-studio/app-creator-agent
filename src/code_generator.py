@@ -33,17 +33,23 @@ _FLUTTER_RULES = f"""절대 규칙:
 
 
 def _call_claude(prompt: str, timeout: int = 300) -> str:
-    result = subprocess.run(
+    proc = subprocess.Popen(
         ['claude', '--print', '--model', CLAUDE_MODEL],
-        input=prompt,
-        capture_output=True,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
         text=True,
-        timeout=timeout,
         encoding='utf-8',
     )
-    if result.returncode != 0:
-        raise RuntimeError(f"Claude CLI 실패 (code {result.returncode}): {result.stderr}")
-    return strip_code_fences(result.stdout.strip())
+    try:
+        stdout, stderr = proc.communicate(input=prompt, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.communicate()
+        raise
+    if proc.returncode != 0:
+        raise RuntimeError(f"Claude CLI 실패 (code {proc.returncode})\nstderr: {stderr}\nstdout: {stdout[:500]}")
+    return strip_code_fences(stdout.strip())
 
 
 def _format_screens(screens: list) -> str:
@@ -165,8 +171,9 @@ XML만 출력. 코드블록 없이."""
    - 빈 onPressed: () {{}} 절대 금지
    - package:{folder_snake}/ import 금지
 
+출력 제한: 완성된 동작하는 코드를 500~800줄로 작성. 불필요한 주석 제거.
 Dart 코드만 출력. 코드블록(```) 없이.""",
-        timeout=1200,
+        timeout=1800,
     )
     generated_files['lib/main.dart'] = strip_dart_preamble(generated_files['lib/main.dart'])
 

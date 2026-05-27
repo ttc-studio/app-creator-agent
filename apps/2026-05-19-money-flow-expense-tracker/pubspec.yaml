@@ -1,0 +1,27 @@
+name: money_flow_expense_tracker
+description: 매일의 지출을 기록하고 관리하며, 예산을 설정하여 재정 목표를 달성하도록 돕는 앱입니다. 카테고리별 지출 분석 및 시각화를 통해 현명한 소비 습관을 길러줍니다.
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  google_mobile_ads: ^5.1.0
+  shared_preferences: ^2.3.0
+
+  cupertino_icons: ^1.0.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true

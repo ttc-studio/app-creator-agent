@@ -1,0 +1,65 @@
+2026-05-25 10:01:06,685 [INFO] 에이전트 시작
+2026-05-25 10:01:06,687 [INFO] 이력 로드 중...
+2026-05-25 10:01:06,727 [INFO] 기존 앱 수: 10개
+2026-05-25 10:01:06,729 [INFO] 주제 선정 중 (Gemini)...
+2026-05-25 10:01:59,152 [INFO] 선정된 주제: HydroFlow (하이드로플로우) [Health]
+2026-05-25 10:01:59,153 [INFO] Flutter 코드 생성 중 (Claude)...
+2026-05-25 10:01:59,166 [ERROR] 에이전트 실행 실패
+Traceback (most recent call last):
+  File "D:\app-creator-agent\agent.py", line 90, in main
+    files = generate_app_code(topic_info)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\app-creator-agent\src\code_generator.py", line 82, in generate_app_code
+    generated_files['pubspec.yaml'] = _call_claude(
+                                      ^^^^^^^^^^^^^
+  File "D:\app-creator-agent\src\code_generator.py", line 36, in _call_claude
+    result = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1024, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Users\user\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1509, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] 지정된 파일을 찾을 수 없습니다
+2026-05-25 13:36:59,812 [INFO] 에이전트 시작
+2026-05-25 13:36:59,813 [INFO] 이력 로드 중...
+2026-05-25 13:36:59,817 [INFO] 기존 앱 수: 10개
+2026-05-25 13:36:59,818 [INFO] 주제 선정 중 (Gemini)...
+2026-05-25 13:37:24,796 [INFO] 선정된 주제: ShopSavvy: Smart Shopping List (샵새비: 스마트 쇼핑 목록) [Utility]
+2026-05-25 13:37:24,797 [INFO] Flutter 코드 생성 중 (Claude)...
+2026-05-25 13:57:55,086 [ERROR] 에이전트 실행 실패
+Traceback (most recent call last):
+  File "D:\app-creator-agent\agent.py", line 90, in main
+    files = generate_app_code(topic_info)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\app-creator-agent\src\code_generator.py", line 114, in generate_app_code
+    generated_files['lib/main.dart'] = _call_claude(
+                                       ^^^^^^^^^^^^^
+  File "D:\app-creator-agent\src\code_generator.py", line 36, in _call_claude
+    result = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1207, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1599, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['claude', '--print', '--model', 'claude-sonnet-4-6']' timed out after 1200 seconds
+2026-05-25 13:59:00,095 [INFO] 에이전트 시작
+2026-05-25 13:59:00,096 [INFO] 이력 로드 중...
+2026-05-25 13:59:00,097 [INFO] 기존 앱 수: 10개
+2026-05-25 13:59:00,098 [INFO] 주제 선정 중 (Gemini)...
+2026-05-25 13:59:19,732 [INFO] 선정된 주제: AquaFlow: Daily Water Tracker (아쿠아플로우: 물 섭취량 추적기) [Health]
+2026-05-25 13:59:19,732 [INFO] Flutter 코드 생성 중 (Claude)...
+2026-05-25 14:09:04,306 [INFO] 생성된 파일 수: 4개
+2026-05-25 14:09:04,307 [INFO] 코드 검증 중...
+2026-05-25 14:09:04,316 [INFO] 파일 저장 중...
+2026-05-25 14:17:30,361 [INFO] 저장 경로: D:\app-creator-agent\apps\2026-05-25-aqua-flow-water-tracker
+2026-05-25 14:17:30,363 [INFO] 이력 업데이트 중...
+2026-05-25 14:17:30,365 [INFO] 보고서 생성 중...
+2026-05-25 14:17:30,366 [INFO] 완료!
